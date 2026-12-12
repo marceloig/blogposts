@@ -4,6 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "tinacms dev -c \"astro dev\"",
+    "prebuild": "node -e \"const k=Object.keys(process.env).filter(n=>/TINA|SITE_URL/i.test(n));console.log('Env vars visiveis no build:',k.length?k.join(', '):'(nenhuma)')\"",
     "build": "tinacms build && astro build",
     "preview": "astro preview",
     "astro": "astro"
