@@ -3,10 +3,10 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
-import tinaDirective from "./astro-tina-directive/register"
+import tinaDirective from "./astro-tina-directive/register";
 
 // https://astro.build/config
 export default defineConfig({
-	site: process.env.SITE_URL || `https://${process.env.VERCEL_URL}`,
+	site: process.env.SITE_URL || process.env.CF_PAGES_URL || 'http://localhost:4321',
 	integrations: [mdx(), sitemap(), react(), tinaDirective()],
 });
